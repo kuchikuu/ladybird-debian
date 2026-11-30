@@ -90,6 +90,18 @@ patch_vcpkg_for_debian() {
     fi
 }
 
+register_qtwayland_license() {
+    local file="Meta/CMake/lgpl-libraries.txt"
+
+    # Older Ladybird checkouts do not have this list.
+    if [[ ! -f "$file" ]] || grep -Eq '^[[:space:]]*qtwayland[[:space:]]*$' "$file"; then
+        return
+    fi
+
+    echo "Registering qtwayland in $file..."
+    printf '%s\n' qtwayland >> "$file"
+}
+
 show_derivative_warning() {
     if [[ "$(git config --local --get ladybird-debian.derivativeWarningAcknowledged 2>/dev/null || true)" == "true" ]]; then
         return
@@ -250,6 +262,7 @@ if (( ${#MISSING_PACKAGES[@]} )); then
 fi
 
 patch_vcpkg_for_debian
+register_qtwayland_license
 configure_cpu_target
 
 
