@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# In case of a custom compiler path, uncomment and set the variables below:
+# export CC="$HOME/bin/gcc-16"
+# export CXX="$HOME/bin/g++-16"
+
 # Keep Ladybird's Rust toolchain and Cargo files inside the repository.
 LOCAL_RUST=false
 
